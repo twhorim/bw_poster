@@ -36,6 +36,16 @@ button{font-family:inherit;font-size:13px;border:1px solid var(--line);backgroun
 button:hover{border-color:var(--main)}
 button.pri{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
 button.pri:hover{filter:brightness(1.08)}
+.igbox{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.paste{margin-top:6px;border:2px dashed var(--line);border-radius:10px;background:#fff;padding:12px;text-align:center;cursor:pointer;outline:none;transition:.15s}
+.paste:hover,.paste:focus,.paste.on{border-color:var(--main);background:var(--panel)}
+.paste.ok{border-color:#16A34A}
+.paste b{display:block;font-size:13px;color:var(--navy)}
+.paste span{font-size:11.5px;color:var(--gray);line-height:1.6}
+kbd{font-family:inherit;font-size:10.5px;border:1px solid #CBD2E1;border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;color:var(--ink)}
+.igt{font-size:13px;font-weight:700;color:var(--navy)}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center}
+.btnlike{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:500}
 .tip{font-size:12px;color:var(--gray);line-height:1.6;margin:8px 0 0}
 .swatch{display:flex;gap:8px}
 .swatch i{width:28px;height:28px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px #D1D5DB}
@@ -44,9 +54,18 @@ button.pri:hover{filter:brightness(1.08)}
 .scaler{transform-origin:top center}
 
 /* ===== POSTER (A4 portrait) ===== */
-.poster{width:210mm;height:297mm;background:#fff;padding:9mm 9mm 8mm;display:flex;flex-direction:column;gap:2.4mm;box-shadow:0 10px 40px rgba(11,31,92,.18);position:relative;overflow:hidden}
+.scaler{display:flex;flex-direction:column;gap:10mm;transform-origin:top center}
+.poster{width:210mm;height:297mm;background:#fff;padding:9mm 9mm 7mm;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(11,31,92,.18);position:relative;overflow:hidden;flex:0 0 auto}
+.poster[hidden]{display:none}
 .poster::after{content:"";position:absolute;right:-30mm;top:-30mm;width:80mm;height:80mm;border-radius:50%;background:var(--panel);opacity:.55;z-index:0}
 .poster>*{position:relative;z-index:1}
+.pbody{flex:1;display:flex;flex-direction:column;gap:2.4mm;min-height:0}
+.blk{flex:0 0 auto;display:flex;flex-direction:column;gap:2.4mm}
+.blk.row{display:grid}
+.blk[hidden]{display:none}
+.pno{float:left;color:var(--main);font-weight:700}
+.igwrap{display:flex;justify-content:center;align-items:center;background:var(--soft);border-radius:2mm;padding:2mm}
+.igwrap img{max-width:100%;max-height:150mm;object-fit:contain;display:block;border-radius:1.5mm}
 .band{background:var(--navy);color:#fff;border-radius:4mm;padding:4.5mm 6mm 4mm;flex:0 0 auto}
 .band .kicker{font-size:8.5pt;letter-spacing:.5px;color:#C9D3EC;font-weight:500}
 body.t-green .band .kicker{color:#C3DECD} body.t-plum .band .kicker{color:#DCCBE7}
@@ -61,13 +80,13 @@ body.t-green .band .kicker{color:#C3DECD} body.t-plum .band .kicker{color:#DCCBE
 .stg::after{content:"";flex:1;height:.35mm;background:var(--line)}
 .row{display:grid;gap:2.4mm}
 .c3{grid-template-columns:repeat(3,1fr)} .c2{grid-template-columns:1fr 1fr} .c4{grid-template-columns:repeat(4,1fr)}
-.card{border:.3mm solid var(--line);border-radius:3mm;padding:2.3mm 3mm;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#fff}
+.card{border:.3mm solid var(--line);border-radius:3mm;padding:2.3mm 3mm;display:flex;flex-direction:column;background:#fff}
 .card h4{margin:0 0 1mm;font-size:8.6pt;color:var(--main);font-weight:700;line-height:1.3}
 .card h4 small{color:var(--gray);font-weight:400;margin-left:1mm}
 .card.red{border-color:#F7B6C4} .card.red h4{color:var(--acc)}
 .hero{background:var(--panel);border:none}
 .hero .v{font-weight:900;color:var(--navy)}
-.v{flex:1;font-size:10pt;line-height:1.42;outline:none;overflow:hidden;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;border-radius:1.5mm}
+.v{font-size:10pt;line-height:1.42;outline:none;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;border-radius:1.5mm}
 .v:focus{background:#FFFBE6;box-shadow:0 0 0 .5mm #FCD34D}
 .v:empty::before{content:attr(data-ph);color:#B6BCCB;font-weight:400}
 .meta .v:empty::before,.band .v:empty::before{color:rgba(255,255,255,.45)}
@@ -75,8 +94,8 @@ body.t-green .band .kicker{color:#C3DECD} body.t-plum .band .kicker{color:#DCCBE
 .red .gl{background:var(--acc)}
 .flow .card{position:relative}
 .flow .num{font-size:15pt;font-weight:900;color:var(--line);line-height:1;position:absolute;right:2.5mm;top:1.5mm}
-.flow .q{font-size:8.5pt;color:var(--acc);margin-top:1mm;flex:0 0 auto;max-height:12mm}
-.foot{font-size:7pt;color:#9CA3AF;text-align:right;flex:0 0 auto;margin-top:-.8mm}
+.flow .q{font-size:8.5pt;color:var(--acc);margin-top:auto;padding-top:1mm}
+.foot{font-size:7pt;color:#9CA3AF;text-align:right;flex:0 0 auto;padding-top:1.5mm}
 .printing .v:empty::before{content:""}
 .printing .v:focus{background:none;box-shadow:none}
 
@@ -86,7 +105,8 @@ body.t-green .band .kicker{color:#C3DECD} body.t-plum .band .kicker{color:#DCCBE
   html,body{background:#fff}
   .side{display:none}.app{display:block}.stage{padding:0}
   .scaler{transform:none!important;height:auto!important}
-  .poster{box-shadow:none}
+  .poster{box-shadow:none;break-after:page}
+  .scaler{gap:0}
   .v:empty::before{content:""}
 }
 </style>
@@ -113,7 +133,16 @@ body.t-green .band .kicker{color:#C3DECD} body.t-plum .band .kicker{color:#DCCBE
 
   <div class="step">
     <h2><b>2</b>다듬기</h2>
-    <p class="tip" style="margin-top:0">포스터는 한눈에 읽혀야 합니다. 활동지 문장을 그대로 두기보다 <b>칸마다 한두 줄</b>로 줄여 보세요. 글이 길면 글자가 자동으로 작아집니다.</p>
+    <p class="tip" style="margin-top:0">포스터는 한눈에 읽혀야 합니다. 활동지 문장을 그대로 두기보다 <b>칸마다 한두 줄</b>로 줄여 보세요. 내용이 길면 <b>2쪽으로 자동으로 나뉩니다</b>(아주 길면 3쪽).</p>
+    <p class="tip" id="pageInfo" style="font-weight:700;color:var(--main)"></p>
+    <div class="igbox">
+      <div class="igt">GRASPS 인포그래픽</div>
+      <p class="tip" id="igInfo" style="margin:2px 0 8px"></p>
+      <label class="chk"><input type="checkbox" id="igOn" checked> 포스터에 넣기</label>
+      <div class="paste" id="igPaste" tabindex="0"><b>캡처 붙여넣기</b><span>여기를 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> (맥 <kbd>⌘</kbd>+<kbd>V</kbd>)<br>이미지 파일을 끌어다 놓아도 됩니다</span></div>
+      <p class="tip" style="margin:6px 0 0">캡처: 윈도 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> · 맥 <kbd>⌘</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd> (클립보드로 복사됨)</p>
+      <div class="btns" style="margin-top:8px"><button id="igClip">클립보드에서 가져오기</button><label class="btnlike">파일 올리기<input type="file" id="igFile" accept="image/*" hidden></label><button id="igDel" hidden>빼기</button></div>
+    </div>
     <div class="swatch" style="margin-top:10px">
       <i data-t="" style="background:#0B1F5C" class="sel" title="네이비"></i>
       <i data-t="t-green" style="background:#1F7A4D" title="그린"></i>
@@ -142,56 +171,68 @@ body.t-green .band .kicker{color:#C3DECD} body.t-plum .band .kicker{color:#DCCBE
 
 <main class="stage" id="stage">
 <div class="scaler" id="scaler">
-<div class="poster" id="poster">
+<div class="poster" id="pg1"><div class="pbody" id="body1">
+ <div class="blk" data-b="head">
   <div class="band">
     <div class="kicker">AI·디지털 도구 활용 교수학습 설계 · 백워드 설계 한 장 포스터</div>
-    <div class="title v" data-k="topic" data-ph="수업 주제를 적어 주세요" data-max="19" data-min="12"></div>
+    <div class="title v" data-k="topic" data-ph="수업 주제를 적어 주세요" data-max="19"></div>
     <div class="meta">
       <div><span>교과·학년</span><b class="f v" data-k="grade" data-ph="—"></b></div>
       <div><span>단원·차시</span><b class="f v" data-k="unit" data-ph="—"></b></div>
       <div><span>이름</span><b class="f v" data-k="name" data-ph="—"></b></div>
     </div>
   </div>
-  <div class="std"><b>성취기준</b><div class="v" data-k="std" data-ph="성취기준" data-max="8.8" data-min="7" style="max-height:9mm"></div></div>
-
+  <div class="std"><b>성취기준</b><div class="v" data-k="std" data-ph="성취기준" data-max="8.8"></div></div>
+ </div>
+ <div class="blk" data-b="idea">
   <div class="stg"><em>1단계</em>바라는 결과</div>
-  <div class="card hero" style="flex:0 0 19mm"><h4>핵심 아이디어</h4><div class="v" data-k="idea" data-ph="단원이 끝나도 남을 이해 한 문장" data-max="14" data-min="9"></div></div>
-  <div class="row c2" style="flex:0 0 23mm">
-    <div class="card"><h4>핵심 질문</h4><div class="v" data-k="eq" data-ph="단원 전체를 묶는 큰 질문" data-max="11.5" data-min="8"></div></div>
-    <div class="card"><h4>탐구 질문</h4><div class="v" data-k="iq" data-ph="F 사실 · C 개념 · D 논쟁" data-max="9" data-min="6.5"></div></div>
-  </div>
-  <div class="row c3" style="flex:0 0 22mm">
-    <div class="card"><h4>지식·이해</h4><div class="v" data-k="g1" data-ph="알아야 할 것" data-max="9.5" data-min="7"></div></div>
-    <div class="card"><h4>과정·기능</h4><div class="v" data-k="g2" data-ph="할 수 있어야 할 것" data-max="9.5" data-min="7"></div></div>
-    <div class="card"><h4>가치·태도</h4><div class="v" data-k="g3" data-ph="기를 태도" data-max="9.5" data-min="7"></div></div>
-  </div>
-
+  <div class="card hero" style="min-height:17mm"><h4>핵심 아이디어</h4><div class="v" data-k="idea" data-ph="단원이 끝나도 남을 이해 한 문장" data-max="13"></div></div>
+ </div>
+ <div class="blk row c2" data-b="q">
+    <div class="card" style="min-height:20mm"><h4>핵심 질문</h4><div class="v" data-k="eq" data-ph="단원 전체를 묶는 큰 질문" data-max="11"></div></div>
+    <div class="card"><h4>탐구 질문</h4><div class="v" data-k="iq" data-ph="F 사실 · C 개념 · D 논쟁" data-max="9"></div></div>
+ </div>
+ <div class="blk row c3" data-b="goal">
+    <div class="card" style="min-height:19mm"><h4>지식·이해</h4><div class="v" data-k="g1" data-ph="알아야 할 것" data-max="9.5"></div></div>
+    <div class="card"><h4>과정·기능</h4><div class="v" data-k="g2" data-ph="할 수 있어야 할 것" data-max="9.5"></div></div>
+    <div class="card"><h4>가치·태도</h4><div class="v" data-k="g3" data-ph="기를 태도" data-max="9.5"></div></div>
+ </div>
+ <div class="blk" data-b="grasps">
   <div class="stg"><em>2단계</em>수용 가능한 증거 · 수행과제(GRASPS)</div>
-  <div class="row c3" style="flex:0 0 36mm;grid-template-rows:1fr 1fr">
-    <div class="card"><h4><span class="gl">G</span>목표</h4><div class="v" data-k="G" data-ph="해결할 미션" data-max="9" data-min="6.5"></div></div>
-    <div class="card"><h4><span class="gl">R</span>역할</h4><div class="v" data-k="R" data-ph="학생이 맡는 역할" data-max="9" data-min="6.5"></div></div>
-    <div class="card"><h4><span class="gl">A</span>대상</h4><div class="v" data-k="A" data-ph="결과물을 받는 사람" data-max="9" data-min="6.5"></div></div>
-    <div class="card"><h4><span class="gl">S</span>상황</h4><div class="v" data-k="S" data-ph="과제의 맥락" data-max="9" data-min="6.5"></div></div>
-    <div class="card"><h4><span class="gl">P</span>산출물</h4><div class="v" data-k="P" data-ph="만들어 낼 결과물" data-max="9" data-min="6.5"></div></div>
-    <div class="card red"><h4><span class="gl">S</span>기준</h4><div class="v" data-k="S2" data-ph="평가 요소" data-max="9" data-min="6.5"></div></div>
+  <div class="row c3">
+    <div class="card" style="min-height:15mm"><h4><span class="gl">G</span>목표</h4><div class="v" data-k="G" data-ph="해결할 미션" data-max="9"></div></div>
+    <div class="card"><h4><span class="gl">R</span>역할</h4><div class="v" data-k="R" data-ph="학생이 맡는 역할" data-max="9"></div></div>
+    <div class="card"><h4><span class="gl">A</span>대상</h4><div class="v" data-k="A" data-ph="결과물을 받는 사람" data-max="9"></div></div>
+    <div class="card" style="min-height:15mm"><h4><span class="gl">S</span>상황</h4><div class="v" data-k="S" data-ph="과제의 맥락" data-max="9"></div></div>
+    <div class="card"><h4><span class="gl">P</span>산출물</h4><div class="v" data-k="P" data-ph="만들어 낼 결과물" data-max="9"></div></div>
+    <div class="card red"><h4><span class="gl">S</span>기준</h4><div class="v" data-k="S2" data-ph="평가 요소" data-max="9"></div></div>
   </div>
-  <div class="card red" style="flex:0 0 22mm"><h4>평가 기준 <small>S 기준 → 루브릭 · 기준별 '잘함'의 모습</small></h4><div class="v" data-k="rub" data-ph="기준 — 잘함의 모습" data-max="9" data-min="6.5"></div></div>
-
+ </div>
+ <div class="blk" data-b="rub">
+  <div class="card red" style="min-height:20mm"><h4>평가 기준 <small>평가 요소(배점) — 4수준 '탁월한 수행'의 모습</small></h4><div class="v" data-k="rub" data-ph="평가 요소 — 탁월한 수행의 모습" data-max="9"></div></div>
+ </div>
+ <div class="blk" data-b="ig" hidden>
+  <div class="card igcard"><h4>GRASPS 인포그래픽 <small>Gemini Notebook으로 만든 수행과제 안내</small></h4><div class="igwrap"><img id="igimg" alt="GRASPS 인포그래픽"></div></div>
+ </div>
+ <div class="blk" data-b="flow">
   <div class="stg"><em>3단계</em>학습 경험 계획</div>
-  <div class="row c4 flow" style="flex:1 1 auto;min-height:30mm">
-    <div class="card"><span class="num">1</span><h4>1차시</h4><div class="v" data-k="f1" data-ph="학생 활동" data-max="9" data-min="6.5"></div><div class="v q" data-k="q1" data-ph="핵심 발문" data-max="8.5" data-min="6.5"></div></div>
-    <div class="card"><span class="num">2</span><h4>2차시</h4><div class="v" data-k="f2" data-ph="학생 활동" data-max="9" data-min="6.5"></div><div class="v q" data-k="q2" data-ph="핵심 발문" data-max="8.5" data-min="6.5"></div></div>
-    <div class="card"><span class="num">3</span><h4>3차시</h4><div class="v" data-k="f3" data-ph="학생 활동" data-max="9" data-min="6.5"></div><div class="v q" data-k="q3" data-ph="핵심 발문" data-max="8.5" data-min="6.5"></div></div>
-    <div class="card"><span class="num">4</span><h4>4차시</h4><div class="v" data-k="f4" data-ph="학생 활동" data-max="9" data-min="6.5"></div><div class="v q" data-k="q4" data-ph="핵심 발문" data-max="8.5" data-min="6.5"></div></div>
+  <div class="row c4 flow">
+    <div class="card" style="min-height:30mm"><span class="num">1</span><h4>1차시</h4><div class="v" data-k="f1" data-ph="학생 활동" data-max="9"></div><div class="v q" data-k="q1" data-ph="핵심 발문" data-max="8.5"></div></div>
+    <div class="card"><span class="num">2</span><h4>2차시</h4><div class="v" data-k="f2" data-ph="학생 활동" data-max="9"></div><div class="v q" data-k="q2" data-ph="핵심 발문" data-max="8.5"></div></div>
+    <div class="card"><span class="num">3</span><h4>3차시</h4><div class="v" data-k="f3" data-ph="학생 활동" data-max="9"></div><div class="v q" data-k="q3" data-ph="핵심 발문" data-max="8.5"></div></div>
+    <div class="card"><span class="num">4</span><h4>4차시</h4><div class="v" data-k="f4" data-ph="학생 활동" data-max="9"></div><div class="v q" data-k="q4" data-ph="핵심 발문" data-max="8.5"></div></div>
   </div>
-  <div class="card" style="flex:0 0 21mm"><h4>AI·디지털 도구 <small>도구 — 쓰는 이유</small></h4><div class="v" data-k="tool" data-ph="도구 — 쓰는 이유 (빼도 학생의 사고가 남는가?)" data-max="9" data-min="6.5"></div></div>
-
-  <div class="row c2" style="flex:0 0 19mm">
-    <div class="card"><h4>받은 피드백 → 이렇게 고쳤습니다</h4><div class="v" data-k="fb" data-ph="피드백 → 반영" data-max="9" data-min="6.5"></div></div>
-    <div class="card hero"><h4>나의 성장 목표</h4><div class="v" data-k="grow" data-ph="나는 이번 연수에서 ___ 역량을 키우고 싶다" data-max="10" data-min="7"></div></div>
-  </div>
-  <div class="foot">2026 AI·디지털 역량강화 연수 · 중등</div>
-</div>
+ </div>
+ <div class="blk" data-b="tool">
+  <div class="card" style="min-height:17mm"><h4>AI·디지털 도구 <small>도구 — 쓰는 이유 · 상호작용</small></h4><div class="v" data-k="tool" data-ph="도구 — 쓰는 이유 (상호작용을 넓히고, 빼도 사고가 남는가?)" data-max="9"></div></div>
+ </div>
+ <div class="blk row c2" data-b="grow">
+    <div class="card" style="min-height:17mm"><h4>받은 피드백 → 이렇게 고쳤습니다</h4><div class="v" data-k="fb" data-ph="피드백 → 반영" data-max="9"></div></div>
+    <div class="card hero"><h4>나의 성장 목표</h4><div class="v" data-k="grow" data-ph="나는 이번 연수에서 ___ 역량을 키우고 싶다" data-max="10"></div></div>
+ </div>
+</div><div class="foot"><span class="pno"></span>2026 AI·디지털 역량강화 연수 · 중등</div></div>
+<div class="poster" id="pg2" hidden><div class="pbody" id="body2"></div><div class="foot"><span class="pno"></span>2026 AI·디지털 역량강화 연수 · 중등</div></div>
+<div class="poster" id="pg3" hidden><div class="pbody" id="body3"></div><div class="foot"><span class="pno"></span>2026 AI·디지털 역량강화 연수 · 중등</div></div>
 </div>
 </main>
 </div>
@@ -205,13 +246,35 @@ const get=k=>{const e=$(`.poster .v[data-k="${k}"]`);return e?e.innerText.trim()
 function set(k,v){const e=$(`.poster .v[data-k="${k}"]`);if(e){e.innerText=(v||'').trim();fit(e);}}
 
 /* ---------- text fitting ---------- */
-function fit(el){
-  const max=parseFloat(el.dataset.max||10), min=parseFloat(el.dataset.min||7);
-  let s=max; el.style.fontSize=s+'pt';
-  let guard=0;
-  while((el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)&&s>min&&guard++<40){s-=.25;el.style.fontSize=s+'pt';}
+function fit(el){if(el.dataset.max)el.style.fontSize=el.dataset.max+'pt';}
+function fitAll(){fields.forEach(fit);paginate();}
+
+/* ---------- pagination: long content flows onto page 2 ---------- */
+const BLKS=[...document.querySelectorAll('#body1 .blk')];
+let pend=false;
+function paginate(igH){
+  const ae=document.activeElement;
+  if(ae&&ae.classList&&ae.classList.contains('v')){pend=true;return;}
+  pend=false;
+  $('#igimg').style.maxHeight=igH?igH+'mm':'';
+  const pages=$$('.poster'),bodies=pages.map(p=>p.querySelector('.pbody'));
+  BLKS.forEach(b=>bodies[0].appendChild(b));pages.slice(1).forEach(p=>p.hidden=true);
+  let pi=0;
+  while(pi<bodies.length-1){
+    const body=bodies[pi],lim=body.clientHeight,inB=BLKS.filter(b=>b.parentNode===body&&!b.hidden);
+    let split=-1;for(let k=1;k<inB.length;k++){const b=inB[k];if(b.offsetTop+b.offsetHeight>lim+1){split=BLKS.indexOf(b);break;}}
+    if(split<0)break;
+    pi++;pages[pi].hidden=false;BLKS.slice(split).forEach(b=>bodies[pi].appendChild(b));
+  }
+  const n=pi+1,last=bodies[pi],over=last.scrollHeight>last.clientHeight+1;
+  const igVis=!$('.blk[data-b="ig"]').hidden;
+  if((over||n>2)&&igVis&&(!igH||igH>90))return paginate(igH?igH-30:120);
+  $$('.pno').forEach((e,i)=>e.textContent=n>1?`${i+1} / ${n}`:'');
+  const info=$('#pageInfo');
+  if(info){info.textContent=over?'마지막 쪽에도 다 들어가지 않아요. 칸마다 글을 줄여 주세요.':n===1?'1쪽에 모두 들어갔어요.':n===2?'내용이 길어 2쪽으로 나눴어요.':'내용이 길어 3쪽이 됐어요. 2쪽으로 줄이려면 칸마다 글을 줄여 보세요.';info.style.color=over?'#9F1239':'';}
+  rescale();
 }
-function fitAll(){fields.forEach(fit)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)paginate()},0));
 
 /* ---------- storage ---------- */
 function save(){try{const o={};fields.forEach(e=>o[e.dataset.k]=e.innerText);o._t=document.body.className;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
@@ -222,14 +285,53 @@ fields.forEach(e=>{
   e.addEventListener('paste',ev=>{ev.preventDefault();const t=(ev.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t)});
 });
 
+/* ---------- infographic ---------- */
+let IG=null;
+function setIG(url,save_=true){IG=url||null;const img=$('#igimg'),blk=$('.blk[data-b="ig"]'),on=$('#igOn');
+  if(IG){img.src=IG;}else{img.removeAttribute('src');}
+  blk.hidden=!(IG&&on.checked);
+  if(!IG){$('#igInfo').textContent='활동지 9장의 인포그래픽을 자동으로 가져옵니다. 없으면 캡처해서 붙여 넣으세요.';$('#igInfo').style.color='';}else if(!$('#igInfo').dataset.keep)$('#igInfo').textContent='인포그래픽이 들어가 있어요.';
+  $('#igDel').hidden=!IG;
+  if(save_){try{IG?localStorage.setItem(KEY+'-ig',IG):localStorage.removeItem(KEY+'-ig')}catch(e){}}
+  if(img.complete||!IG)paginate();else img.onload=()=>paginate();
+}
+$('#igOn').onchange=()=>setIG(IG,false);
+/* images: shrink very large captures so they fit browser storage, keep text legible */
+function toURL(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob);});}
+async function takeImage(blob,how){
+  if(!blob||!/^image\//.test(blob.type)){igMsg('이미지가 아니에요. 화면을 캡처한 뒤 다시 붙여 넣어 주세요.',true);return;}
+  let url=await toURL(blob);
+  if(blob.size>1.8e6){const img=new Image();img.src=url;await img.decode();
+    const k=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+    url=c.toDataURL('image/jpeg',0.92);}
+  $('#igOn').checked=true;setIG(url);igMsg(how+' 넣었어요.');
+}
+function igMsg(m,err){const e=$('#igInfo');e.textContent=m;e.style.color=err?'#9F1239':'';const p=$('#igPaste');p.classList.toggle('ok',!err);setTimeout(()=>p.classList.remove('ok'),1500);}
+$('#igFile').onchange=e=>{const f=e.target.files[0];if(f)takeImage(f,'파일을');e.target.value='';};
+document.addEventListener('paste',ev=>{const items=[...((ev.clipboardData&&ev.clipboardData.items)||[])];const it=items.find(i=>i.type&&i.type.startsWith('image/'));
+  if(!it)return;ev.preventDefault();ev.stopPropagation();takeImage(it.getAsFile(),'캡처를');},true);
+$('#igPaste').onclick=()=>$('#igPaste').focus();
+['dragover','dragenter'].forEach(n=>$('#igPaste').addEventListener(n,e=>{e.preventDefault();$('#igPaste').classList.add('on')}));
+['dragleave','drop'].forEach(n=>$('#igPaste').addEventListener(n,e=>{e.preventDefault();$('#igPaste').classList.remove('on')}));
+$('#igPaste').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)takeImage(f,'파일을');});
+$('#igClip').onclick=async()=>{
+  try{if(!navigator.clipboard||!navigator.clipboard.read)throw 0;const its=await navigator.clipboard.read();
+    for(const it of its){const ty=it.types.find(x=>x.startsWith('image/'));if(ty){await takeImage(await it.getType(ty),'캡처를');return;}}
+    igMsg('클립보드에 이미지가 없어요. 먼저 화면을 캡처해 주세요.',true);
+  }catch(e){igMsg('이 화면에서는 버튼으로 가져올 수 없어요. 위 상자를 누르고 Ctrl+V로 붙여 넣어 주세요.',true);}
+};
+$('#igDel').onclick=()=>setIG(null);
+
 /* ---------- theme ---------- */
 function theme(t){document.body.className=t||'';$$('.swatch i').forEach(i=>i.classList.toggle('sel',i.dataset.t===(t||'')));}
 $$('.swatch i').forEach(i=>i.onclick=()=>{theme(i.dataset.t);save()});
+window.addEventListener('beforeprint',()=>paginate());
 
 /* ---------- scale preview ---------- */
 function rescale(){
-  const st=$('#stage'),sc=$('#scaler'),p=$('#poster');
-  const w=p.offsetWidth,h=p.offsetHeight;
+  const st=$('#stage'),sc=$('#scaler'),p=$('#pg1');
+  const w=p.offsetWidth;sc.style.transform='none';const h=sc.offsetHeight;
   const k=Math.min(1,(st.clientWidth-56)/w);
   sc.style.transform=`scale(${k})`; sc.style.height=(h*k)+'px';
 }
@@ -258,10 +360,28 @@ async function parse(file){
   const zip=await JSZip.loadAsync(file);
   const names=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]);
   if(!names.length) throw new Error('슬라이드를 찾지 못했어요. .pptx 파일인지 확인해 주세요.');
-  const items=[];
+  const items=[];let igPick=null;
   for(const [i,n] of names.entries()){
     const xml=new DOMParser().parseFromString(await zip.file(n).async('string'),'application/xml');
     const tree=xml.getElementsByTagNameNS('*','spTree')[0]; if(tree) walk(tree,items,i+1);
+    const txt=[...xml.getElementsByTagNameNS(NS_A,'t')].map(x=>x.textContent).join(' ');
+    if(/인포그래픽/.test(txt)&&!igPick){
+      let best=null;
+      for(const pic of xml.getElementsByTagNameNS('*','pic')){
+        const blip=pic.getElementsByTagNameNS(NS_A,'blip')[0],ext=pic.getElementsByTagNameNS(NS_A,'ext')[0];
+        if(!blip||!ext)continue;const area=(+ext.getAttribute('cx'))*(+ext.getAttribute('cy'));
+        const rid=blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed');
+        if(rid&&area>2e12&&(!best||area>best.area))best={rid,area};
+      }
+      if(best){
+        const relN=n.replace('slides/','slides/_rels/')+'.rels',rf=zip.file(relN);
+        if(rf){const rx=new DOMParser().parseFromString(await rf.async('string'),'application/xml');
+          const rel=[...rx.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===best.rid);
+          if(rel){const path=new URL(rel.getAttribute('Target'),'https://x/ppt/slides/').pathname.slice(1);const f=zip.file(path);
+            if(f){const ext_=path.split('.').pop().toLowerCase();const mime=ext_==='png'?'image/png':(ext_==='gif'?'image/gif':'image/jpeg');
+              igPick='data:'+mime+';base64,'+await f.async('base64');}}}
+      }
+    }
   }
   const sps=items.filter(x=>x.t==='sp'), tbls=items.filter(x=>x.t==='tbl');
   const after=(label,off,hint)=>{
@@ -299,7 +419,8 @@ async function parse(file){
   else miss.push('GRASPS 표');
 
   const ru=tbl(r=>r[0][0].startsWith('평가 요소'));
-  if(ru){const L=ru.rows.slice(1).filter(r=>!/^수준별/.test(r[0])).map(r=>{let n=clean(r[0]);if(/^S 기준\s*[①②③④⑤]?$/.test(n))n='';const g=clean(r[1]);return n||g?(n?'• '+n:'•')+(g?' — '+g:''):''});
+  if(ru){let gi=ru.rows[0].findIndex(h=>/탁월|잘함|^4/.test(h));if(gi<1)gi=1;
+    const L=ru.rows.slice(1).filter(r=>!/^수준별/.test(r[0])).map(r=>{let n=clean(r[0]);if(/^(S 기준|과정 요소)\s*[①②③④⑤]?$/.test(n))n='';const g=clean(r[gi]);return n||g?(n?'• '+n:'•')+(g?' — '+g:''):''});
     put('rub',line(L),'루브릭');}
   else miss.push('루브릭 표');
 
@@ -315,7 +436,7 @@ async function parse(file){
   const fb=tbl(r=>r[0][0]==='받은 피드백');
   if(fb){put('fb',line(fb.rows.slice(1).map(r=>{const a=clean(r[0]),b=clean(r[1]);return a||b?(a||'…')+' → '+(b||'…'):''})),'피드백 반영');}
   put('grow',after('한 문장 성장 목표',1),'성장 목표');
-  return {D,found,miss};
+  return {D,found,miss,igPick};
 }
 
 function status(html,cls){const s=$('#status');s.className='status '+cls;s.innerHTML=html;}
@@ -324,9 +445,10 @@ async function handle(file){
   if(!/\.pptx$/i.test(file.name)){status('<b>.pptx 파일만 읽을 수 있어요.</b><br>구글 슬라이드에서 파일 → 다운로드 → Microsoft PowerPoint(.pptx)로 받아 주세요.','err');return;}
   status('읽는 중…','ok');
   try{
-    const {D,found,miss}=await parse(file);
+    const {D,found,miss,igPick}=await parse(file);
     Object.entries(D).forEach(([k,v])=>set(k,v));
     save();
+    if(igPick){$('#igOn').checked=true;setIG(igPick);found.push('인포그래픽');}else paginate();
     const empty=['수업 주제','핵심 아이디어','핵심 질문','G 목표','P 산출물','차시 흐름'].filter(x=>!found.includes(x)&&!miss.includes(x));
     let h=`<b>${found.length}개 칸을 채웠어요.</b>`;
     if(empty.length)h+=`<br>비어 있는 주요 칸: ${empty.join(', ')} — 포스터에서 직접 써 넣으세요.`;
@@ -344,9 +466,13 @@ drop.addEventListener('drop',e=>handle(e.dataTransfer.files[0]));
 let DL=null;
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});}
 async function render(){
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  paginate();
   const sc=$('#scaler'),tf=sc.style.transform;sc.style.transform='none';
   document.body.classList.add('printing');
-  try{await document.fonts.ready;fitAll();return await html2canvas($('#poster'),{scale:2.5,backgroundColor:'#ffffff',useCORS:true});}
+  try{await document.fonts.ready;const out=[];
+    for(const pg of $$('.poster')){if(pg.hidden)continue;out.push(await html2canvas(pg,{scale:2.5,backgroundColor:'#ffffff',useCORS:true}));}
+    return out;}
   finally{document.body.classList.remove('printing');sc.style.transform=tf;}
 }
 async function offer(filename,blob){
@@ -360,9 +486,12 @@ async function offer(filename,blob){
 }
 const fname=ext=>`수업설계포스터_${(get('name')||'이름').replace(/[^\p{L}\p{N} _-]/gu,'')}.${ext}`;
 async function run(btn,fn){const old=btn.textContent;btn.textContent='만드는 중…';btn.disabled=true;try{await fn()}catch(e){$('#saveMsg').textContent='만들지 못했어요. 다시 시도해 주세요.'}btn.textContent=old;btn.disabled=false;}
-$('#png').onclick=()=>run($('#png'),async()=>{const cv=await render();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await offer(fname('png'),blob);});
-$('#pdf').onclick=()=>run($('#pdf'),async()=>{const cv=await render();const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
-  doc.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);await offer(fname('pdf'),doc.output('blob'));});
+$('#png').onclick=()=>run($('#png'),async()=>{const cvs=await render();let cv=cvs[0];
+  if(cvs.length>1){const gap=40;cv=document.createElement('canvas');cv.width=cvs[0].width;cv.height=cvs.reduce((s,c)=>s+c.height,0)+gap*(cvs.length-1);
+    const g=cv.getContext('2d');g.fillStyle='#E5E9F2';g.fillRect(0,0,cv.width,cv.height);let y=0;for(const c of cvs){g.drawImage(c,0,y);y+=c.height+gap;}}
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await offer(fname('png'),blob);});
+$('#pdf').onclick=()=>run($('#pdf'),async()=>{const cvs=await render();const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  cvs.forEach((cv,i)=>{if(i)doc.addPage('a4','portrait');doc.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);});await offer(fname('pdf'),doc.output('blob'));});
 
 /* ---------- sample / clear ---------- */
 const SAMPLE={topic:'우리 학교 급식 잔반을 줄이는 AI 분류 모델 만들기',grade:'고1 정보',unit:'4단원 인공지능 · 4차시',name:'홍길동',std:'[12정01-07] 인공지능의 학습 원리를 이해하고 문제 해결에 활용한다',
@@ -372,12 +501,13 @@ G:'잔반 원인을 찾아 개선안 제안',R:'급식 개선 TF 데이터 분�
 rub:'• 데이터 수집의 타당성 — 편향을 점검하고 보완 계획을 세운다\n• 모델 성능 해석 — 정확도와 오류 사례를 근거로 해석한다\n• 제안의 실현 가능성 — 학교 여건을 반영한 실행 단계를 제시한다',
 f1:'잔반 사진 레이블링',q1:'왜 이 사진은 "많이 남김"일까?',f2:'티처블머신으로 모델 학습',q2:'정확도가 높으면 좋은 모델일까?',f3:'오류 사례 분석·데이터 보완',q3:'어떤 데이터가 부족했을까?',f4:'개선안 영상 제작·발표',q4:'우리 제안을 누가 믿어 줄까?',
 tool:'티처블머신 — 코드 없이 학습 원리를 체험\n패들렛 — 모둠별 오류 사례 공유',fb:'과제 대상이 너무 넓다 → 대상을 학생회로 좁힘',grow:'나는 이번 연수에서 평가 기준을 학생 언어로 쓰는 역량을 키우고 싶다'};
-$('#sample').onclick=()=>{Object.entries(SAMPLE).forEach(([k,v])=>set(k,v));save()};
-$('#clear').onclick=()=>{if(!confirm('포스터의 내용을 모두 지울까요?'))return;fields.forEach(e=>{e.innerText='';fit(e)});save();$('#status').className='status'};
+$('#sample').onclick=()=>{Object.entries(SAMPLE).forEach(([k,v])=>set(k,v));save();paginate()};
+$('#clear').onclick=()=>{if(!confirm('포스터의 내용을 모두 지울까요?'))return;fields.forEach(e=>{e.innerText='';fit(e)});save();setIG(null);$('#status').className='status'};
 
 load();
-document.fonts.ready.then(()=>{fitAll();rescale()});
-rescale();
+try{const s=localStorage.getItem(KEY+'-ig');if(s)setIG(s,false);}catch(e){}
+fitAll();
+document.fonts.ready.then(()=>fitAll());
 </script>
 </body>
 </html>
